@@ -88,7 +88,23 @@ os.makedirs("data", exist_ok=True)
 with st.sidebar:
     st.image("https://via.placeholder.com/150x150.png?text=ML+Classifier", width=150)
     st.markdown("### Data Input")
-    
+
+    # API Key input
+    st.markdown('<div class="sub-header">🔑 OpenAI API Key</div>', unsafe_allow_html=True)
+    api_key = st.text_input(
+        "Enter your OpenAI API key",
+        type="password",
+        placeholder="sk-...",
+        help="Your key is never stored. It is used only for this session."
+    )
+    if api_key:
+        os.environ["OPENAI_API_KEY"] = api_key
+        st.success("API key set for this session.")
+    else:
+        st.warning("Enter your OpenAI API key to use the app.")
+
+    st.divider()
+
     # File upload section with better styling
     st.markdown('<div class="sub-header">Step 1: Upload Dataset</div>', unsafe_allow_html=True)
     
@@ -169,10 +185,13 @@ with main_tab:
         # Data Analysis Tab
         with analyzer_tab:
             st.markdown('<div class="sub-header">📊 Data Analysis</div>', unsafe_allow_html=True)
-            
+
+            if not api_key:
+                st.error("Please enter your OpenAI API key in the sidebar to continue.")
+
             col1, col2 = st.columns([1, 3])
             with col1:
-                if st.button("Analyze Data", key="analyze_btn"):
+                if st.button("Analyze Data", key="analyze_btn", disabled=not api_key):
                     with st.spinner("Analyzing your dataset..."):
                         state = data_analyzer(state)
                         st.session_state.workflow_state = state
