@@ -1,0 +1,17 @@
+mlenv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.env
+*.md
+data/
+best_model.pkl
+model.joblib
+*.png
+.DS_Store
+app.py
+main.py
+test.py
+test_setup.py
